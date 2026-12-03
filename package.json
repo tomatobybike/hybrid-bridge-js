@@ -54,20 +54,34 @@
     "url": "git+https://github.com/tomatobybike/hybrid-bridge-js.git"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.26.8",
-    "@rollup/plugin-commonjs": "^28.0.3",
-    "@rollup/plugin-node-resolve": "^16.0.0",
-    "@rollup/plugin-terser": "^0.4.4",
-    "eslint": "^8.56.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^10.0.2",
-    "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-prettier": "^5.2.3",
-    "husky": "^8.0.0",
-    "lint-staged": "^15.4.3",
-    "prettier": "^3.5.3",
-    "rollup": "^4.34.9",
-    "standard-version": "^9.5.0"
+    "@babel/eslint-parser": "7.29.17",
+    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-terser": "1.0.2",
+    "eslint": "8.57.1",
+    "eslint-config-airbnb-base": "15.0.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-prettier": "5.5.7",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.2",
+    "rollup": "4.69.3",
+    "standard-version": "9.5.0"
+  },
+  "resolutions": {
+    "brace-expansion": "1.1.22",
+    "js-yaml": "4.3.2",
+    "ajv": "6.15.0",
+    "flatted": "3.5.1",
+    "handlebars": "4.7.10",
+    "lodash": "4.18.1",
+    "cross-spawn": "7.1.2",
+    "terser": "5.51.4",
+    "serialize-javascript": "7.1.4",
+    "yaml": "2.9.1",
+    "micromatch/picomatch": "2.3.2",
+    "@rollup/plugin-commonjs/**/picomatch": "4.0.7"
   },
   "lint-staged": {
     "src/**/*.{js,mjs}": [
