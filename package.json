@@ -20,15 +20,20 @@
   ],
   "scripts": {
     "build": "rollup -c",
-    "prepare": "yarn build",
-    "prepublishOnly": "yarn lint && yarn build",
-    "release:patch": "yarn build && standard-version --release-as patch",
-    "release:minor": "yarn build && standard-version --release-as minor",
-    "release:major": "yarn build && standard-version --release-as major",
+    "check:npm:login": "node scripts/check-npm-login.mjs",
+    "format": "prettier --write \"src/**/*.{js,mjs}\"",
     "lint": "eslint src --ext .js,.mjs",
     "lint:fix": "eslint src --ext .js,.mjs --fix",
-    "publish": "git push --follow-tags origin main && yarn publish",
-    "format": "prettier --write \"src/**/*.{js,mjs}\""
+    "pack": "npm pack",
+    "prepare": "yarn build",
+    "prepublishOnly": "yarn lint && yarn build",
+    "prerelease": "yarn lint",
+    "push:tags": "git push origin main --follow-tags",
+    "release": "yarn check:npm:login && yarn release:patch && npm publish && yarn push:tags",
+    "release:major": "yarn lint && yarn build && standard-version --release-as major",
+    "release:minor": "yarn lint && yarn build && standard-version --release-as minor",
+    "release:patch": "yarn lint && yarn build && standard-version --release-as patch",
+    "release:rollback": "git reset --hard HEAD~1 && git tag -d $(git tag --points-at HEAD~1)"
   },
   "keywords": [
     "jsbridge",
