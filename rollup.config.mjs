@@ -13,7 +13,7 @@ export default [
         sourcemap: true
       },
       {
-        file: 'dist/bridge.esm.js',
+        file: 'dist/bridge.esm.mjs',
         format: 'es',
         sourcemap: true
       }

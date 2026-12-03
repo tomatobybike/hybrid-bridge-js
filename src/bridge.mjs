@@ -33,6 +33,12 @@ const JSBridge = {
         delete JSBridge._callbacks[callbackId];
       };
 
+      const fail = (error) => {
+        clearTimeout(timeoutTimer);
+        delete JSBridge._callbacks[callbackId];
+        reject(error);
+      };
+
       const message = { method, data, callbackId };
 
       try {
@@ -43,10 +49,10 @@ const JSBridge = {
           // Android 端
           window.AndroidBridge[method](JSON.stringify(message));
         } else {
-          reject(new Error(`Native method ${method} is not available`));
+          fail(new Error(`Native method ${method} is not available`));
         }
       } catch (err) {
-        reject(new Error(`JSBridge invoke error: ${err.message}`));
+        fail(new Error(`JSBridge invoke error: ${err.message}`));
       }
     });
   },
