@@ -1,6 +1,6 @@
 {
   "name": "hybrid-bridge-js",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A JavaScript bridge for communication between Web and Native (iOS/Android)",
   "main": "./dist/bridge.js",
   "module": "./dist/bridge.esm.mjs",
