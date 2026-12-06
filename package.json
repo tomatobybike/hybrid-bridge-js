@@ -29,10 +29,11 @@
     "prepublishOnly": "yarn lint && yarn build",
     "prerelease": "yarn lint",
     "push:tags": "git push origin main --follow-tags",
-    "release": "yarn check:npm:login && yarn release:patch && npm publish && yarn push:tags",
-    "release:major": "yarn lint && yarn build && standard-version --release-as major",
-    "release:minor": "yarn lint && yarn build && standard-version --release-as minor",
-    "release:patch": "yarn lint && yarn build && standard-version --release-as patch",
+    "release": "node scripts/release.mjs patch",
+    "release:retry": "node scripts/release.mjs retry",
+    "release:major": "node scripts/release.mjs major",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:patch": "node scripts/release.mjs patch",
     "release:rollback": "git reset --hard HEAD~1 && git tag -d $(git tag --points-at HEAD~1)"
   },
   "keywords": [
